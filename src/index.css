@@ -2,95 +2,120 @@
 @tailwind components;
 @tailwind utilities;
 
-/* Definition of the design system. All colors, gradients, fonts, etc should be defined here. 
-All colors MUST be HSL.
-*/
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&family=Inter:wght@400;500;600&family=Dancing+Script:wght@600;700&display=swap');
+
+/* Soamibango Design System - Hair Regrowth Brand */
 
 @layer base {
   :root {
+    /* Primary - Fuchsia Pink / Magenta */
+    --primary: 340 82% 52%;
+    --primary-foreground: 0 0% 100%;
+    --primary-light: 340 82% 62%;
+    --primary-dark: 340 82% 42%;
+    
+    /* Secondary - Warm Orange/Gold */
+    --secondary: 36 100% 50%;
+    --secondary-foreground: 0 0% 100%;
+    --secondary-light: 36 100% 60%;
+    
+    /* Accent - Light Yellow/Gold */
+    --accent: 45 100% 51%;
+    --accent-foreground: 0 0% 15%;
+    
+    /* Nature Green */
+    --nature: 122 39% 49%;
+    --nature-foreground: 0 0% 100%;
+    
+    /* Backgrounds */
     --background: 0 0% 100%;
-    --foreground: 222.2 84% 4.9%;
-
+    --foreground: 0 0% 13%;
+    
+    --cream: 30 100% 97%;
+    --cream-dark: 30 60% 94%;
+    
     --card: 0 0% 100%;
-    --card-foreground: 222.2 84% 4.9%;
-
+    --card-foreground: 0 0% 13%;
+    
     --popover: 0 0% 100%;
-    --popover-foreground: 222.2 84% 4.9%;
-
-    --primary: 222.2 47.4% 11.2%;
-    --primary-foreground: 210 40% 98%;
-
-    --secondary: 210 40% 96.1%;
-    --secondary-foreground: 222.2 47.4% 11.2%;
-
-    --muted: 210 40% 96.1%;
-    --muted-foreground: 215.4 16.3% 46.9%;
-
-    --accent: 210 40% 96.1%;
-    --accent-foreground: 222.2 47.4% 11.2%;
-
-    --destructive: 0 84.2% 60.2%;
-    --destructive-foreground: 210 40% 98%;
-
-    --border: 214.3 31.8% 91.4%;
-    --input: 214.3 31.8% 91.4%;
-    --ring: 222.2 84% 4.9%;
-
-    --radius: 0.5rem;
-
+    --popover-foreground: 0 0% 13%;
+    
+    /* Muted */
+    --muted: 0 0% 96%;
+    --muted-foreground: 0 0% 38%;
+    
+    /* Text colors */
+    --text-primary: 0 0% 13%;
+    --text-secondary: 0 0% 38%;
+    --text-muted: 0 0% 46%;
+    
+    /* Borders & Inputs */
+    --border: 0 0% 90%;
+    --input: 0 0% 90%;
+    --ring: 340 82% 52%;
+    
+    /* Destructive */
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 100%;
+    
+    --radius: 0.75rem;
+    
+    /* Gradients */
+    --gradient-primary: linear-gradient(135deg, hsl(340 82% 52%), hsl(36 100% 50%));
+    --gradient-hero: linear-gradient(135deg, hsl(340 82% 52% / 0.9), hsl(340 82% 42% / 0.95));
+    --gradient-warm: linear-gradient(135deg, hsl(30 100% 97%), hsl(30 60% 94%));
+    --gradient-sunset: linear-gradient(180deg, hsl(340 82% 52% / 0.1), hsl(36 100% 50% / 0.1));
+    
+    /* Shadows */
+    --shadow-sm: 0 1px 2px 0 hsl(0 0% 0% / 0.05);
+    --shadow-md: 0 4px 6px -1px hsl(0 0% 0% / 0.1), 0 2px 4px -2px hsl(0 0% 0% / 0.1);
+    --shadow-lg: 0 10px 15px -3px hsl(0 0% 0% / 0.1), 0 4px 6px -4px hsl(0 0% 0% / 0.1);
+    --shadow-pink: 0 10px 40px -10px hsl(340 82% 52% / 0.3);
+    --shadow-orange: 0 10px 40px -10px hsl(36 100% 50% / 0.3);
+    
+    /* Sidebar */
     --sidebar-background: 0 0% 98%;
-
     --sidebar-foreground: 240 5.3% 26.1%;
-
-    --sidebar-primary: 240 5.9% 10%;
-
-    --sidebar-primary-foreground: 0 0% 98%;
-
-    --sidebar-accent: 240 4.8% 95.9%;
-
-    --sidebar-accent-foreground: 240 5.9% 10%;
-
-    --sidebar-border: 220 13% 91%;
-
-    --sidebar-ring: 217.2 91.2% 59.8%;
+    --sidebar-primary: 340 82% 52%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 340 82% 95%;
+    --sidebar-accent-foreground: 340 82% 42%;
+    --sidebar-border: 0 0% 90%;
+    --sidebar-ring: 340 82% 52%;
   }
 
   .dark {
-    --background: 222.2 84% 4.9%;
-    --foreground: 210 40% 98%;
-
-    --card: 222.2 84% 4.9%;
-    --card-foreground: 210 40% 98%;
-
-    --popover: 222.2 84% 4.9%;
-    --popover-foreground: 210 40% 98%;
-
-    --primary: 210 40% 98%;
-    --primary-foreground: 222.2 47.4% 11.2%;
-
-    --secondary: 217.2 32.6% 17.5%;
-    --secondary-foreground: 210 40% 98%;
-
-    --muted: 217.2 32.6% 17.5%;
-    --muted-foreground: 215 20.2% 65.1%;
-
-    --accent: 217.2 32.6% 17.5%;
-    --accent-foreground: 210 40% 98%;
-
-    --destructive: 0 62.8% 30.6%;
-    --destructive-foreground: 210 40% 98%;
-
-    --border: 217.2 32.6% 17.5%;
-    --input: 217.2 32.6% 17.5%;
-    --ring: 212.7 26.8% 83.9%;
-    --sidebar-background: 240 5.9% 10%;
-    --sidebar-foreground: 240 4.8% 95.9%;
-    --sidebar-primary: 224.3 76.3% 48%;
-    --sidebar-primary-foreground: 0 0% 100%;
-    --sidebar-accent: 240 3.7% 15.9%;
-    --sidebar-accent-foreground: 240 4.8% 95.9%;
-    --sidebar-border: 240 3.7% 15.9%;
-    --sidebar-ring: 217.2 91.2% 59.8%;
+    --background: 0 0% 8%;
+    --foreground: 0 0% 95%;
+    
+    --card: 0 0% 12%;
+    --card-foreground: 0 0% 95%;
+    
+    --popover: 0 0% 12%;
+    --popover-foreground: 0 0% 95%;
+    
+    --primary: 340 82% 58%;
+    --primary-foreground: 0 0% 100%;
+    
+    --secondary: 36 100% 55%;
+    --secondary-foreground: 0 0% 100%;
+    
+    --muted: 0 0% 15%;
+    --muted-foreground: 0 0% 65%;
+    
+    --accent: 45 100% 55%;
+    --accent-foreground: 0 0% 10%;
+    
+    --cream: 0 0% 12%;
+    --cream-dark: 0 0% 10%;
+    
+    --border: 0 0% 20%;
+    --input: 0 0% 20%;
+    --ring: 340 82% 58%;
+    
+    --text-primary: 0 0% 95%;
+    --text-secondary: 0 0% 70%;
+    --text-muted: 0 0% 55%;
   }
 }
 
@@ -100,6 +125,152 @@ All colors MUST be HSL.
   }
 
   body {
-    @apply bg-background text-foreground;
+    @apply bg-background text-foreground font-sans antialiased;
+    font-family: 'Inter', system-ui, sans-serif;
+  }
+  
+  h1, h2, h3, h4, h5, h6 {
+    font-family: 'Poppins', system-ui, sans-serif;
+    @apply font-bold tracking-tight;
+  }
+  
+  .font-script {
+    font-family: 'Dancing Script', cursive;
+  }
+  
+  .font-heading {
+    font-family: 'Poppins', system-ui, sans-serif;
+  }
+}
+
+@layer components {
+  /* Gradient Text */
+  .text-gradient {
+    @apply bg-clip-text text-transparent;
+    background-image: var(--gradient-primary);
+  }
+  
+  /* Botanical Pattern Background */
+  .bg-botanical {
+    background-image: 
+      radial-gradient(circle at 20% 80%, hsl(var(--primary) / 0.03) 0%, transparent 50%),
+      radial-gradient(circle at 80% 20%, hsl(var(--secondary) / 0.05) 0%, transparent 50%),
+      radial-gradient(circle at 40% 40%, hsl(var(--accent) / 0.03) 0%, transparent 30%);
+  }
+  
+  /* Section with cream background */
+  .bg-section-cream {
+    @apply bg-cream;
+    background-image: var(--gradient-warm);
+  }
+  
+  /* Pink hover shadow */
+  .hover-shadow-pink {
+    @apply transition-all duration-300;
+  }
+  .hover-shadow-pink:hover {
+    box-shadow: var(--shadow-pink);
+    @apply -translate-y-1;
+  }
+  
+  /* Card hover effect */
+  .card-hover {
+    @apply transition-all duration-300 hover:shadow-lg hover:-translate-y-1;
+  }
+  .card-hover:hover {
+    box-shadow: var(--shadow-pink);
+  }
+  
+  /* Afro silhouette decorative element */
+  .afro-pattern {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='40' r='35' fill='%23E91E63' opacity='0.05'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right top;
+    background-size: 300px;
+  }
+  
+  /* Wave section divider */
+  .wave-divider {
+    position: relative;
+  }
+  .wave-divider::after {
+    content: '';
+    position: absolute;
+    bottom: -1px;
+    left: 0;
+    right: 0;
+    height: 60px;
+    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 60'%3E%3Cpath fill='%23FFF8F0' d='M0,30 C360,60 1080,0 1440,30 L1440,60 L0,60 Z'/%3E%3C/svg%3E") no-repeat bottom center;
+    background-size: cover;
+  }
+  
+  /* Badge styles */
+  .badge-bestseller {
+    @apply bg-secondary text-secondary-foreground text-xs font-semibold px-2 py-1 rounded-full;
+  }
+  
+  .badge-new {
+    @apply bg-nature text-nature-foreground text-xs font-semibold px-2 py-1 rounded-full;
+  }
+  
+  .badge-organic {
+    @apply bg-nature/10 text-nature text-xs font-semibold px-2 py-1 rounded-full border border-nature/20;
+  }
+  
+  /* Star rating */
+  .star-filled {
+    @apply text-secondary;
+  }
+  .star-empty {
+    @apply text-muted;
+  }
+  
+  /* Floating WhatsApp button */
+  .whatsapp-float {
+    @apply fixed bottom-6 right-6 z-50 w-14 h-14 rounded-full flex items-center justify-center shadow-lg transition-transform hover:scale-110;
+    background-color: #25D366;
+  }
+  
+  /* Newsletter input focus */
+  .newsletter-input:focus {
+    @apply ring-2 ring-primary border-primary;
+  }
+  
+  /* Product card */
+  .product-card {
+    @apply bg-card rounded-2xl overflow-hidden card-hover border border-border/50;
+  }
+  
+  /* Section heading */
+  .section-heading {
+    @apply text-3xl md:text-4xl font-bold text-center mb-4;
+  }
+  
+  .section-subheading {
+    @apply text-lg text-muted-foreground text-center max-w-2xl mx-auto mb-12;
+  }
+  
+  /* Animated underline */
+  .link-underline {
+    @apply relative;
+  }
+  .link-underline::after {
+    content: '';
+    @apply absolute bottom-0 left-0 w-0 h-0.5 bg-primary transition-all duration-300;
+  }
+  .link-underline:hover::after {
+    @apply w-full;
+  }
+}
+
+@layer utilities {
+  .animation-delay-200 {
+    animation-delay: 200ms;
+  }
+  .animation-delay-400 {
+    animation-delay: 400ms;
+  }
+  .animation-delay-600 {
+    animation-delay: 600ms;
   }
 }
