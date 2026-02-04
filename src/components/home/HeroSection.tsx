@@ -48,7 +48,7 @@ export default function HeroSection() {
           }} transition={{
             delay: 0.3
           }} className="font-heading text-4xl md:text-5xl lg:text-6xl xl:text-7xl font-bold text-white leading-tight mb-4">
-              Soa Mi'Bango
+              Soa Mibango
               <span className="block font-script text-secondary text-3xl md:text-4xl lg:text-5xl mt-2">Réveillez la beauté de vos cheveux</span>
             </motion.h1>
 
@@ -98,12 +98,12 @@ export default function HeroSection() {
             delay: 0.6
           }} className="flex gap-8 mt-12 pt-8 border-t border-white/10">
               <div>
-                <div className="text-3xl font-bold text-white">98%</div>
+                <div className="text-3xl font-bold text-white">95%</div>
                 <div className="text-sm text-white/70">Satisfaction client</div>
               </div>
               <div>
-                <div className="text-3xl font-bold text-white">4-8</div>
-                <div className="text-sm text-white/70">Semaines de résultats</div>
+                <div className="text-3xl font-bold text-white">1-2</div>
+                <div className="text-sm text-white/70">Mois de résultats</div>
               </div>
               <div>
                 <div className="text-3xl font-bold text-white">100%</div>
@@ -124,7 +124,8 @@ export default function HeroSection() {
           delay: 0.3
         }} className="relative hidden lg:block">
             <div className="relative aspect-[4/5] rounded-[3rem] overflow-hidden shadow-2xl">
-              <img src="https://images.unsplash.com/photo-1531746020798-e6953c6e8e04?w=800&h=1000&fit=crop" alt="Belle femme africaine aux cheveux afro volumineux" className="w-full h-full object-cover" />
+              <img src="../images/hero.jpg" alt="African woman with voluminous natural afro hair, displaying healthy shine and texture. She appears confident and radiant, embodying natural beauty and hair wellness. Soft gradient background transitions from warm to lighter tones, creating an uplifting and inspiring atmosphere." className="w-full h-full object-cover" />
+              
               <div className="absolute inset-0 bg-gradient-to-t from-primary/40 to-transparent" />
             </div>
             
@@ -144,7 +145,6 @@ export default function HeroSection() {
                 </div>
                 <div>
                   <div className="font-semibold text-sm">Ingrédients naturels</div>
-                  <div className="text-xs text-muted-foreground">Ricin, Moringa, Ylang-Ylang</div>
                 </div>
               </div>
             </motion.div>

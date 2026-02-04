@@ -60,75 +60,80 @@ export interface Ingredient {
 export const products: Product[] = [
   {
     id: '1',
-    name: 'Sérum Activateur de Pousse Ricin & Moringa',
-    slug: 'serum-activateur-pousse-ricin-moringa',
+    name: 'Crème coiffante Soa Mibango',
+    slug: 'Crème-coiffante-Soa-Mibango',
     tagline: 'Active la croissance en 30 jours',
-    description: 'Notre sérum phare formulé avec de l\'huile de ricin de Madagascar et du moringa pour stimuler la repousse des cheveux. Pénètre profondément le cuir chevelu pour réveiller les follicules dormants.',
-    price: 35000,
-    priceEur: 8,
-    image: 'https://images.unsplash.com/photo-1608248597279-f99d160bfcbc?w=500&h=600&fit=crop',
+    description: 'Crème coiffante conçue pour sublimer vos boucles, renforcer vos cheveux et faciliter le coiffage au quotidien.',
+    price: 20000,
+    priceEur: 4,
+    image: '/images/creme_presentation.png',
     images: [
-      'https://images.unsplash.com/photo-1608248597279-f99d160bfcbc?w=800&h=800&fit=crop',
-      'https://images.unsplash.com/photo-1556228720-195a672e8a03?w=800&h=800&fit=crop'
+      '/images/creme_presentation.png',
+      '/images/creme_multiple.png',
+      '/images/creme_femme.JPG',
     ],
-    category: 'serum',
+    category: 'Crème',
     concern: ['chute', 'pousse-lente'],
     hairType: ['4a-4c', '3a-3c'],
-    rating: 4.9,
+    rating: 5,
     reviews: 234,
     badge: 'bestseller',
-    ingredients: ['Huile de Ricin de Madagascar', 'Extrait de Moringa', 'Huile de Coco Vierge', 'Vitamine E'],
-    benefits: ['Stimule les follicules pileux', 'Renforce la fibre capillaire', 'Nourrit le cuir chevelu', 'Résultats visibles en 4 semaines'],
-    howToUse: 'Appliquer 5-10 gouttes sur le cuir chevelu propre. Masser délicatement pendant 2-3 minutes. Utiliser quotidiennement le soir.',
-    volume: '50ml',
+    ingredients: ['Cire de Madagascar', 'Huile de tournesol', 'Huile essentielle'],
+    benefits: ['Stoppe la chute', 'Active les boucles (Curly)', 'Favorise une repousse ultra rapide', 'Idéale pour tresser 100% naturel'],
+    howToUse: 'Appliquer une petite quantité sur le cuir chevelu chaque jour',
+    volume: '120ml',
     inStock: true
   },
   {
     id: '2',
-    name: 'Shampooing Fortifiant Anti-Chute Baobab',
-    slug: 'shampooing-fortifiant-anti-chute-baobab',
+    name: 'Huile capillaire Soa Mibango',
+    slug: 'Huile-capillaire-Soa-Mibango',
     tagline: 'Nettoie en douceur, renforce en profondeur',
     description: 'Shampooing sans sulfate enrichi à l\'extrait de baobab pour nettoyer en douceur tout en renforçant les cheveux fragilisés. Prévient la casse et la chute.',
-    price: 18000,
-    priceEur: 4,
-    image: 'https://images.unsplash.com/photo-1535585209827-a15fcdbc4c2d?w=500&h=600&fit=crop',
+    price: 15000,
+    priceEur: 3,
+    image: '/images/huile.png',
     images: [
-      'https://images.unsplash.com/photo-1535585209827-a15fcdbc4c2d?w=800&h=800&fit=crop'
+      '/images/huile.png',
+      '/images/huile_multiple.jpg',
     ],
-    category: 'shampooing',
+    category: 'Huile',
     concern: ['chute', 'casse'],
     hairType: ['4a-4c', '3a-3c', 'ondulee'],
-    rating: 4.7,
+    rating: 4,
     reviews: 189,
-    badge: 'organic',
-    ingredients: ['Extrait de Baobab', 'Aloe Vera', 'Huile de Coco', 'Protéines de Soie'],
-    benefits: ['Nettoie sans agresser', 'Renforce la fibre', 'Prévient la casse', 'Hydrate intensément'],
-    howToUse: 'Mouiller les cheveux, appliquer une noisette de shampooing. Masser le cuir chevelu. Rincer abondamment. Répéter si nécessaire.',
-    volume: '250ml',
+    badge: 'bestseller',
+    ingredients: ['Huile de tournesol', 'Oignon'],
+    benefits: ['Renforce la fibre', 'Prévient la casse', 'Hydrate intensément'],
+    howToUse: 'Appliquer une petite quantité sur le cuir chevelu, masser pendant 3 à 5 minutes afin de stimuler la repousse, puis laisser agir sans rincer. Utiliser quotidiennement ou 4 à 5 fois par semaine.',
+    volume: '100ml',
     inStock: true
   },
   {
     id: '3',
-    name: 'Huile Miracle Pousse Ylang-Ylang',
-    slug: 'huile-miracle-pousse-ylang-ylang',
+    name: 'Shampooing solides à base d’hibiscus',
+    slug: 'Shampooing-solides-a-base-d-hibiscus-Bio',
     tagline: 'Le secret ancestral malgache',
-    description: 'Mélange précieux d\'huiles malgaches dont le ylang-ylang, réputé pour ses propriétés stimulantes sur la croissance capillaire. Parfum envoûtant et résultats prouvés.',
-    price: 28000,
-    priceEur: 7,
-    image: 'https://images.unsplash.com/photo-1556228578-0d85b1a4d571?w=500&h=600&fit=crop',
+    description: 'À base d’hibiscus, ce shampooing naturel nettoie en douceur tout en fortifiant les cheveux. Idéal pour les cheveux fragilisés, il prévient la casse et favorise une croissance saine.',
+    price: 22000,
+    priceEur: 4.4,
+    image: '/images/Shapooing.png',
     images: [
-      'https://images.unsplash.com/photo-1556228578-0d85b1a4d571?w=800&h=800&fit=crop'
+      '/images/Shapooing.png',
+      '/images/Shapooing_mutliple2.png',
+      '/images/Shapooing2.jpg',
+      '/images/Shapooing_mutliple.jpg',
     ],
     category: 'huile',
     concern: ['pousse-lente', 'secheresse'],
     hairType: ['4a-4c', '3a-3c', 'ondulee', 'defrises'],
-    rating: 4.8,
-    reviews: 312,
-    badge: 'bestseller',
-    ingredients: ['Huile de Ylang-Ylang', 'Huile de Ricin', 'Huile d\'Argan', 'Huile de Jojoba'],
+    rating: 3,
+    reviews: 80,
+    badge: 'organic',
+    ingredients: ['hibiscus'],
     benefits: ['Accélère la pousse', 'Parfum naturel divin', 'Nourrit en profondeur', 'Fait briller'],
     howToUse: 'Chauffer quelques gouttes entre les paumes. Appliquer sur les longueurs et pointes. Peut être utilisée en bain d\'huile avant shampooing.',
-    volume: '100ml',
+    volume: '104mg',
     inStock: true
   },
   {
@@ -143,7 +148,7 @@ export const products: Product[] = [
     images: [
       'https://images.unsplash.com/photo-1526947425960-945c6e72858f?w=800&h=800&fit=crop'
     ],
-    category: 'masque',
+    category: 'Accessoires',
     concern: ['casse', 'secheresse'],
     hairType: ['4a-4c', '3a-3c', 'defrises'],
     rating: 4.9,
@@ -382,44 +387,6 @@ export const teamMembers: TeamMember[] = [
   }
 ];
 
-export const ingredients: Ingredient[] = [
-  {
-    id: '1',
-    name: 'Huile de Ricin de Madagascar',
-    image: 'https://images.unsplash.com/photo-1474979266404-7eaacbcd87c5?w=300&h=300&fit=crop',
-    benefits: 'Stimule les follicules pileux, épaissit la fibre capillaire, favorise une repousse dense et forte.'
-  },
-  {
-    id: '2',
-    name: 'Huile de Coco Vierge',
-    image: 'https://images.unsplash.com/photo-1550411294-875e73d6dbb3?w=300&h=300&fit=crop',
-    benefits: 'Pénètre la fibre capillaire, prévient la perte de protéines, nourrit en profondeur.'
-  },
-  {
-    id: '3',
-    name: 'Moringa',
-    image: 'https://images.unsplash.com/photo-1592150621744-aca64f48394a?w=300&h=300&fit=crop',
-    benefits: 'Riche en vitamines A et E, renforce les cheveux, stimule la croissance cellulaire.'
-  },
-  {
-    id: '4',
-    name: 'Ylang-Ylang',
-    image: 'https://images.unsplash.com/photo-1490750967868-88aa4486c946?w=300&h=300&fit=crop',
-    benefits: 'Équilibre la production de sébum, stimule la circulation, parfum envoûtant naturel.'
-  },
-  {
-    id: '5',
-    name: 'Baobab',
-    image: 'https://images.unsplash.com/photo-1509316785289-025f5b846b35?w=300&h=300&fit=crop',
-    benefits: 'Ultra-hydratant, riche en oméga 3-6-9, répare les cheveux secs et cassants.'
-  },
-  {
-    id: '6',
-    name: 'Aloe Vera',
-    image: 'https://images.unsplash.com/photo-1596547609652-9cf5d8c76921?w=300&h=300&fit=crop',
-    benefits: 'Apaise le cuir chevelu, équilibre le pH, favorise un environnement sain pour la pousse.'
-  }
-];
 
 export const categories = [
   { id: 'serum', name: 'Sérums activateurs', icon: '💧' },

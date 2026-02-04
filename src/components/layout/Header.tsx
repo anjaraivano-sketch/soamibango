@@ -47,14 +47,14 @@ export default function Header() {
             {/* Logo */}
             <Link to="/" className="flex items-center gap-2">
               <div className="w-10 h-10 md:w-12 md:h-12 rounded-full bg-white/10 flex items-center justify-center">
-                <span className="text-2xl md:text-3xl">🌸</span>
+                <img src="../images/logo.png" alt="" />
               </div>
               <div className="flex flex-col">
                 <span className="text-white font-heading font-bold text-lg md:text-xl leading-tight">
                   Soamibango
                 </span>
                 <span className="text-white/80 font-script text-xs md:text-sm">
-                  Hair Regrowth
+                  Réveillez la beauté de vos cheveux
                 </span>
               </div>
             </Link>
