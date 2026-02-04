@@ -47,12 +47,12 @@ export default function OurStoryPage() {
               Notre Histoire
             </span>
             <h1 className="font-heading text-4xl md:text-5xl lg:text-6xl font-bold mb-6">
-              Soa Mi'Bango
+              Soamibango
             </h1>
-            <p className="text-xl md:text-2xl text-white/80">
-              "Soa Mi'Bango" signifie "Elle est belle" en malgache. 
-              Notre mission : révéler la beauté naturelle de chaque femme à travers 
-              des cheveux forts et sains.
+            <p className="text-xl md:text-2xl text-white/80 font-script">
+              "Soa Mibango" signifie "Belle avec un nœud" en malgache. Soa veut dire "belle" et Mibango fait référence à l'action de faire un nœud dans les cheveux.
+              <br className="hidden md:block" />
+              Notre mission : révéler la beauté naturelle de chaque femme à travers des cheveux forts et sains.
             </p>
           </motion.div>
         </div>
@@ -73,23 +73,22 @@ export default function OurStoryPage() {
               </h2>
               <div className="space-y-4 text-muted-foreground">
                 <p>
-                  Soamibango est née de la passion d'une femme malgache pour les trésors 
-                  botaniques de son île natale. Après des années de recherche sur les 
-                  remèdes traditionnels utilisés par nos grand-mères, nous avons créé 
-                  une gamme de soins capillaires qui allie sagesse ancestrale et 
-                  innovation moderne.
+                  Soamibango est née de la passion profonde d'une femme malgache pour les trésors botaniques de son île natale et du savoir précieux transmis par nos mères.
                 </p>
                 <p>
-                  Confrontée elle-même à des problèmes de chute de cheveux, notre 
-                  fondatrice a redécouvert les bienfaits exceptionnels de l'huile de 
-                  ricin de Madagascar, du moringa et du ylang-ylang. Ces ingrédients, 
-                  utilisés depuis des générations, ont transformé sa routine capillaire 
-                  et redonné vie à ses cheveux.
+                  Après plusieurs années de recherche autour des remèdes traditionnels et des rituels capillaires ancestraux, elle décide de transformer ces recettes naturelles en une gamme de soins capillaires modernes, efficaces et accessibles, alliant sagesse ancestrale et innovation contemporaine.
                 </p>
                 <p>
-                  Aujourd'hui, Soamibango c'est plus de 2000 clientes satisfaites 
-                  à travers Madagascar et dans le monde, toutes unies par un même 
-                  objectif : des cheveux plus forts, plus sains, et plus beaux.
+                  Confrontée elle-même à des problèmes de chute de cheveux, de casse, de sécheresse et de manque de repousse, notre fondatrice se tourne vers les richesses naturelles de Madagascar : l'huile de tournesol, la cire d'abeille, l'ylang-ylang et les plantes médicinales locales. Jour après jour, sa chevelure se régénère, devient plus forte, plus dense et retrouve toute sa vitalité.
+                </p>
+                <p>
+                  De cette transformation personnelle est née Soamibango, une marque engagée avec une mission claire : redonner espoir à toutes les femmes et à tous les hommes confrontés aux problèmes capillaires, en leur proposant des soins naturels, sûrs et performants.
+                </p>
+                <p>
+                  Aujourd'hui, Soamibango compte plus de 2000 clientes satisfaites à Madagascar et à l'international, unies par le même objectif : obtenir des cheveux plus forts, plus sains, plus longs et naturellement éclatants.
+                </p>
+                <p>
+                  Soamibango, c'est plus qu'une marque. C'est une histoire de renaissance, de confiance et de beauté naturelle. 🌿✨
                 </p>
               </div>
             </motion.div>
@@ -102,15 +101,12 @@ export default function OurStoryPage() {
             >
               <div className="aspect-[4/5] rounded-3xl overflow-hidden">
                 <img
-                  src="https://images.unsplash.com/photo-1595959183082-7b570b7e1dfa?w=800&h=1000&fit=crop"
+                  src="/images/histoire.jpg"
                   alt="Femme aux beaux cheveux afro"
                   className="w-full h-full object-cover"
                 />
               </div>
-              <div className="absolute -bottom-6 -left-6 bg-secondary text-secondary-foreground rounded-2xl p-4 shadow-lg">
-                <div className="text-3xl font-bold">2020</div>
-                <div className="text-sm">Année de création</div>
-              </div>
+
             </motion.div>
           </div>
         </div>

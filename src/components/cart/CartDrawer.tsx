@@ -1,11 +1,25 @@
 import { motion, AnimatePresence } from 'framer-motion';
 import { X, Plus, Minus, Trash2, ShoppingBag } from 'lucide-react';
+import { useNavigate } from 'react-router-dom';
 import { useCartStore } from '@/lib/store';
 import { formatPrice } from '@/lib/data';
 import { Button } from '@/components/ui/button';
 
 export default function CartDrawer() {
+  const navigate = useNavigate();
   const { items, isOpen, setCartOpen, updateQuantity, removeItem, getTotalPrice } = useCartStore();
+
+  const handleCheckout = () => {
+    // Format the order message
+    const itemsList = items.map(item => `• ${item.name} - Quantité: ${item.quantity}`).join('\n');
+    const totalPrice = getTotalPrice();
+    
+    const message = `Bonjour,\n\nJe souhaite commander les articles suivants:\n\n${itemsList}\n\nTotal: ${formatPrice(totalPrice)}\n\nMerci de confirmer ma commande.`;
+    
+    // Close drawer and navigate with message
+    setCartOpen(false);
+    navigate(`/contact?subject=commande&message=${encodeURIComponent(message)}`);
+  };
 
   return (
     <AnimatePresence>
@@ -121,27 +135,6 @@ export default function CartDrawer() {
             {/* Footer */}
             {items.length > 0 && (
               <div className="border-t border-border p-4 space-y-4">
-                {/* Free shipping progress */}
-                <div className="bg-secondary/10 rounded-lg p-3">
-                  <div className="flex justify-between text-sm mb-2">
-                    <span>Livraison gratuite</span>
-                    <span className="font-medium">
-                      {getTotalPrice() >= 50000
-                        ? '✓ Gratuite !'
-                        : `Plus que ${formatPrice(50000 - getTotalPrice())}`}
-                    </span>
-                  </div>
-                  <div className="h-2 bg-muted rounded-full overflow-hidden">
-                    <motion.div
-                      className="h-full bg-gradient-to-r from-primary to-secondary"
-                      initial={{ width: 0 }}
-                      animate={{
-                        width: `${Math.min((getTotalPrice() / 50000) * 100, 100)}%`,
-                      }}
-                    />
-                  </div>
-                </div>
-
                 {/* Total */}
                 <div className="flex justify-between items-center">
                   <span className="font-heading font-semibold">Total</span>
@@ -151,7 +144,10 @@ export default function CartDrawer() {
                 </div>
 
                 {/* Checkout Button */}
-                <Button className="w-full h-12 bg-gradient-to-r from-primary to-primary-dark hover:opacity-90 text-lg font-semibold">
+                <Button 
+                  onClick={handleCheckout}
+                  className="w-full h-12 bg-gradient-to-r from-primary to-primary-dark hover:opacity-90 text-lg font-semibold"
+                >
                   Commander
                 </Button>
               </div>

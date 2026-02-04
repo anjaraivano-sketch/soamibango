@@ -1,6 +1,7 @@
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import { motion } from 'framer-motion';
 import { useForm } from 'react-hook-form';
+import { useSearchParams } from 'react-router-dom';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { z } from 'zod';
 import Layout from '@/components/layout/Layout';
@@ -50,6 +51,7 @@ const concerns = [
 
 export default function ContactPage() {
   const [isSubmitting, setIsSubmitting] = useState(false);
+  const [searchParams] = useSearchParams();
 
   const {
     register,
@@ -62,8 +64,22 @@ export default function ContactPage() {
     resolver: zodResolver(contactSchema),
     defaultValues: {
       newsletter: false,
+      subject: searchParams.get('subject') || '',
+      message: searchParams.get('message') || '',
     },
   });
+
+  useEffect(() => {
+    const subject = searchParams.get('subject');
+    const message = searchParams.get('message');
+    
+    if (subject) {
+      setValue('subject', subject);
+    }
+    if (message) {
+      setValue('message', message);
+    }
+  }, [searchParams, setValue]);
 
   const onSubmit = async (data: ContactFormData) => {
     setIsSubmitting(true);
@@ -73,7 +89,15 @@ export default function ContactPage() {
     toast.success('Message envoyé !', {
       description: 'Nous vous répondrons dans les plus brefs délais.',
     });
-    reset();
+    reset({
+      name: '',
+      email: '',
+      phone: '',
+      subject: '',
+      concern: '',
+      message: '',
+      newsletter: false,
+    });
   };
 
   return (
@@ -82,9 +106,9 @@ export default function ContactPage() {
       <section className="bg-gradient-to-br from-primary/5 to-secondary/5 py-12 md:py-20">
         <div className="container mx-auto px-4">
           <SectionHeading
-            accent="📬 Parlons-en"
-            title="Contactez-nous"
-            subtitle="Une question sur nos produits ? Besoin d'un conseil personnalisé ? Notre équipe est là pour vous."
+            accent={searchParams.get('subject') === 'commande' ? '🛒 Envoyez votre commande' : '📬 Parlons-en'}
+            title={searchParams.get('subject') === 'commande' ? 'Finaliser ma Commande' : 'Contactez-nous'}
+            subtitle={searchParams.get('subject') === 'commande' ? 'Confirmez votre commande et envoyez-la nous. Notre équipe la traitera dans les plus brefs délais.' : 'Une question sur nos produits ? Besoin d\'un conseil personnalisé ? Notre équipe est là pour vous.'}
           />
         </div>
       </section>
@@ -108,7 +132,7 @@ export default function ContactPage() {
                     <div>
                       <h4 className="font-semibold mb-1">Adresse</h4>
                       <p className="text-muted-foreground text-sm">
-                        Antananarivo, Madagascar
+                        LOT TB 53 A CITE OUVRIERE, Antsiranana, Madagascar
                       </p>
                     </div>
                   </div>
@@ -119,8 +143,8 @@ export default function ContactPage() {
                     </div>
                     <div>
                       <h4 className="font-semibold mb-1">Téléphone</h4>
-                      <a href="tel:+261340000000" className="text-primary hover:underline text-sm">
-                        +261 34 00 000 00
+                      <a href="tel:+261374084865" className="text-primary hover:underline text-sm">
+                        +261 37 40 848 65
                       </a>
                     </div>
                   </div>
@@ -146,7 +170,7 @@ export default function ContactPage() {
                     <div>
                       <h4 className="font-semibold mb-1">WhatsApp</h4>
                       <a
-                        href="https://wa.me/261340000000"
+                        href="https://wa.me/261374084865"
                         target="_blank"
                         rel="noopener noreferrer"
                         className="text-[#25D366] hover:underline text-sm"
@@ -182,7 +206,7 @@ export default function ContactPage() {
                 {[
                   { icon: Truck, text: 'Livraison Madagascar & International' },
                   { icon: CreditCard, text: 'Paiements sécurisés' },
-                  { icon: Package, text: 'Expédition 24-48h' },
+                  { icon: Package, text: 'Livraison partout à Madagascar' },
                   { icon: CheckCircle, text: 'Satisfaction garantie' },
                 ].map((item, i) => (
                   <div
@@ -247,7 +271,11 @@ export default function ContactPage() {
 
                     <div>
                       <Label htmlFor="subject">Sujet *</Label>
-                      <Select onValueChange={(value) => setValue('subject', value)}>
+                      <Select 
+                        value={watch('subject') || ''} 
+                        onValueChange={(value) => setValue('subject', value)}
+                        disabled={searchParams.get('subject') === 'commande'}
+                      >
                         <SelectTrigger className={errors.subject ? 'border-destructive' : ''}>
                           <SelectValue placeholder="Choisir un sujet" />
                         </SelectTrigger>
@@ -333,7 +361,7 @@ export default function ContactPage() {
           <div className="text-center">
             <MapPin className="w-12 h-12 text-primary mx-auto mb-4" />
             <p className="text-muted-foreground">
-              Carte interactive - Antananarivo, Madagascar
+              Carte interactive - LOT TB 53 A CITE OUVRIERE, Antsiranana, Madagascar
             </p>
           </div>
         </div>

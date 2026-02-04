@@ -3,7 +3,7 @@ import { motion } from 'framer-motion';
 export default function WhatsAppButton() {
   return (
     <motion.a
-      href="https://wa.me/261340000000?text=Bonjour%20Soamibango%2C%20j%27aimerais%20avoir%20des%20informations%20sur%20vos%20produits."
+      href="https://wa.me/261374084865?text=Bonjour%20Soamibango%2C%20j%27aimerais%20avoir%20des%20informations%20sur%20vos%20produits."
       target="_blank"
       rel="noopener noreferrer"
       className="whatsapp-float"

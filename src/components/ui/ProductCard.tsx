@@ -79,7 +79,7 @@ export default function ProductCard({ product, index = 0 }: ProductCardProps) {
         </div>
 
         {/* Info */}
-        <div className="p-4">
+        <div className="p-4 bg-white/20 backdrop-blur-md rounded-lg border border-white/30">
           <h3 className="font-heading font-semibold text-sm md:text-base line-clamp-2 mb-1 group-hover:text-primary transition-colors">
             {product.name}
           </h3>

@@ -1,19 +1,28 @@
 import { motion } from 'framer-motion';
 import { Link } from 'react-router-dom';
+import { useState } from 'react';
 import SectionHeading from '@/components/ui/SectionHeading';
-import { categories } from '@/lib/data';
-
-const categoryImages: Record<string, string> = {
-  serum: 'https://images.unsplash.com/photo-1608248597279-f99d160bfcbc?w=400&h=400&fit=crop',
-  shampooing: 'https://images.unsplash.com/photo-1535585209827-a15fcdbc4c2d?w=400&h=400&fit=crop',
-  huile: 'https://images.unsplash.com/photo-1556228578-0d85b1a4d571?w=400&h=400&fit=crop',
-  masque: 'https://images.unsplash.com/photo-1526947425960-945c6e72858f?w=400&h=400&fit=crop',
-  lotion: 'https://images.unsplash.com/photo-1570194065650-d99fb4b38b15?w=400&h=400&fit=crop',
-  kit: 'https://images.unsplash.com/photo-1556228841-a3c527ebefe5?w=400&h=400&fit=crop',
-};
+import { products } from '@/lib/data';
+import { ChevronLeft, ChevronRight } from 'lucide-react';
 
 export default function ProductRangeSection() {
-  const displayCategories = categories.filter((c) => categoryImages[c.id]);
+  const [currentIndex, setCurrentIndex] = useState(0);
+  // Filtrer les produits pour exclure la brosse (id: 9) et le bonnet (id: 8)
+  const displayProducts = products.filter(p => p.id !== '9' && p.id !== '8');
+
+  const goToPrevious = () => {
+    setCurrentIndex((prevIndex) =>
+      prevIndex === 0 ? displayProducts.length - 1 : prevIndex - 1
+    );
+  };
+
+  const goToNext = () => {
+    setCurrentIndex((prevIndex) =>
+      prevIndex === displayProducts.length - 1 ? 0 : prevIndex + 1
+    );
+  };
+
+  const currentProduct = displayProducts[currentIndex];
 
   return (
     <section className="py-16 md:py-24">
@@ -24,35 +33,96 @@ export default function ProductRangeSection() {
           subtitle="Des soins complets pour chaque étape de votre routine capillaire anti-chute"
         />
 
-        <div className="grid grid-cols-2 md:grid-cols-3 gap-4 md:gap-6">
-          {displayCategories.map((category, index) => (
-            <motion.div
-              key={category.id}
-              initial={{ opacity: 0, scale: 0.9 }}
-              whileInView={{ opacity: 1, scale: 1 }}
-              viewport={{ once: true }}
-              transition={{ delay: index * 0.1 }}
-            >
-              <Link
-                to={`/produits?categorie=${category.id}`}
-                className="block group relative aspect-square rounded-3xl overflow-hidden"
-              >
-                <img
-                  src={categoryImages[category.id]}
-                  alt={category.name}
-                  className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110"
-                />
-                <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/20 to-transparent" />
-                <div className="absolute bottom-0 left-0 right-0 p-4 md:p-6">
-                  <span className="text-2xl md:text-3xl mb-2 block">{category.icon}</span>
-                  <h3 className="font-heading font-bold text-white text-lg md:text-xl">
-                    {category.name}
-                  </h3>
+        <div className="relative">
+          <motion.div
+            key={currentIndex}
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: 0.5 }}
+            className="grid grid-cols-1 md:grid-cols-2 gap-8 md:gap-12 items-center"
+          >
+            {/* Image */}
+            <div className="relative h-80 md:h-[500px] rounded-3xl overflow-hidden">
+              <img
+                src={currentProduct.image}
+                alt={currentProduct.name}
+                className="w-full h-full object-cover"
+              />
+              <div className="absolute inset-0 bg-gradient-to-t from-black/30 to-transparent" />
+            </div>
+
+            {/* Contenu */}
+            <div className="space-y-6">
+              <div>
+                <p className="text-primary font-semibold text-base mb-2">{currentProduct.tagline}</p>
+                <h2 className="font-heading text-3xl md:text-4xl font-bold mb-4 line-clamp-3">
+                  {currentProduct.name}
+                </h2>
+                <p className="text-muted-foreground text-base md:text-lg line-clamp-4">
+                  {currentProduct.description}
+                </p>
+              </div>
+
+              {/* Caractéristiques */}
+              <div className="space-y-3 text-base">
+                <div className="flex items-center justify-between">
+                  <span className="text-muted-foreground">Prix</span>
+                  <span className="font-heading font-bold text-primary text-2xl">{currentProduct.priceEur}€</span>
                 </div>
-                <div className="absolute inset-0 border-2 border-transparent group-hover:border-primary rounded-3xl transition-colors" />
+                <div className="flex items-center justify-between">
+                  <span className="text-muted-foreground">Volume</span>
+                  <span className="font-semibold">{currentProduct.volume}</span>
+                </div>
+              </div>
+
+              {/* Bouton */}
+              <Link
+                to={`/produit/${currentProduct.slug}`}
+                className="inline-block bg-primary text-primary-foreground px-8 py-3 rounded-full font-semibold hover:opacity-90 transition"
+              >
+                Voir le produit
               </Link>
-            </motion.div>
-          ))}
+            </div>
+          </motion.div>
+
+          {/* Navigation */}
+          <div className="flex items-center justify-center gap-4 mt-12">
+            <button
+              onClick={goToPrevious}
+              className="p-3 rounded-full bg-primary/10 hover:bg-primary/20 text-primary transition"
+              aria-label="Produit précédent"
+            >
+              <ChevronLeft className="w-6 h-6" />
+            </button>
+
+            {/* Indicateurs */}
+            <div className="flex gap-2">
+              {displayProducts.map((_, index) => (
+                <button
+                  key={index}
+                  onClick={() => setCurrentIndex(index)}
+                  className={`h-2 rounded-full transition ${
+                    index === currentIndex ? 'bg-primary w-8' : 'bg-primary/30 w-2'
+                  }`}
+                  aria-label={`Aller au produit ${index + 1}`}
+                />
+              ))}
+            </div>
+
+            <button
+              onClick={goToNext}
+              className="p-3 rounded-full bg-primary/10 hover:bg-primary/20 text-primary transition"
+              aria-label="Produit suivant"
+            >
+              <ChevronRight className="w-6 h-6" />
+            </button>
+          </div>
+
+          {/* Compteur */}
+          <p className="text-center text-muted-foreground text-base mt-4">
+            {currentIndex + 1} / {displayProducts.length}
+          </p>
         </div>
       </div>
     </section>

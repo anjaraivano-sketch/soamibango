@@ -137,99 +137,81 @@ export const products: Product[] = [
     inStock: true
   },
   {
-    id: '4',
-    name: 'Masque Réparation Intense Coco & Karité',
-    slug: 'masque-reparation-intense-coco-karite',
-    tagline: 'Répare les cheveux les plus abîmés',
-    description: 'Masque ultra-nourrissant qui pénètre la fibre capillaire pour réparer les dommages. Idéal pour les cheveux très secs, cassants ou défrisés.',
-    price: 25000,
-    priceEur: 6,
-    image: 'https://images.unsplash.com/photo-1526947425960-945c6e72858f?w=500&h=600&fit=crop',
+    id: '8',
+    name: 'Bonnet de Nuit en Satin Premium - Protection Capillaire',
+    slug: 'bonnet-nuit-satin-premium',
+    tagline: 'Protection capillaire pendant votre sommeil',
+    description: 'Protégez vos cheveux pendant votre sommeil avec notre bonnet en satin de qualité supérieure. Conçu pour préserver l\'hydratation naturelle de vos cheveux, réduire les frisottis et maintenir vos coiffures plus longtemps. Sa texture douce en satin glisse délicatement sur vos cheveux sans créer de friction, contrairement au coton qui absorbe l\'humidité. Idéal pour tous types de cheveux, particulièrement recommandé pour les cheveux bouclés, crépus, traités ou fragiles.',
+    price: 10000,
+    priceEur: 2.3,
+    image: '/images/bonnet.jpeg',
     images: [
-      'https://images.unsplash.com/photo-1526947425960-945c6e72858f?w=800&h=800&fit=crop'
-    ],
-    category: 'Accessoires',
-    concern: ['casse', 'secheresse'],
-    hairType: ['4a-4c', '3a-3c', 'defrises'],
-    rating: 4.9,
-    reviews: 276,
-    badge: 'bestseller',
-    ingredients: ['Huile de Coco Vierge', 'Beurre de Karité', 'Miel', 'Protéines de Blé'],
-    benefits: ['Réparation profonde', 'Démêlage facilité', 'Cheveux souples', 'Éclat retrouvé'],
-    howToUse: 'Appliquer généreusement sur cheveux lavés et essorés. Laisser poser 15-30 minutes sous chaleur. Rincer abondamment.',
-    volume: '200ml',
-    inStock: true
-  },
-  {
-    id: '5',
-    name: 'Lotion Stimulante Cuir Chevelu Aloe Vera',
-    slug: 'lotion-stimulante-cuir-chevelu-aloe-vera',
-    tagline: 'Apaise et stimule le cuir chevelu',
-    description: 'Lotion légère à l\'aloe vera frais qui apaise les irritations tout en stimulant la micro-circulation du cuir chevelu pour favoriser la repousse.',
-    price: 22000,
-    priceEur: 5,
-    image: 'https://images.unsplash.com/photo-1570194065650-d99fb4b38b15?w=500&h=600&fit=crop',
-    images: [
-      'https://images.unsplash.com/photo-1570194065650-d99fb4b38b15?w=800&h=800&fit=crop'
-    ],
-    category: 'lotion',
-    concern: ['chute', 'cuir-chevelu-sensible'],
-    hairType: ['4a-4c', '3a-3c', 'ondulee'],
-    rating: 4.6,
-    reviews: 145,
-    badge: 'new',
-    ingredients: ['Aloe Vera Bio', 'Menthe Poivrée', 'Romarin', 'Niacinamide'],
-    benefits: ['Apaise les démangeaisons', 'Stimule la circulation', 'Sensation de fraîcheur', 'Sans rinçage'],
-    howToUse: 'Vaporiser directement sur le cuir chevelu. Masser légèrement. Ne pas rincer. Utiliser matin et/ou soir.',
-    volume: '150ml',
-    inStock: true
-  },
-  {
-    id: '6',
-    name: 'Kit Complet Repousse 30 Jours',
-    slug: 'kit-complet-repousse-30-jours',
-    tagline: 'Tout pour une repousse optimale',
-    description: 'Notre kit signature comprenant tous les essentiels pour démarrer votre parcours de repousse : sérum, shampooing, huile et masque dans un coffret premium.',
-    price: 75000,
-    priceEur: 18,
-    image: 'https://images.unsplash.com/photo-1556228841-a3c527ebefe5?w=500&h=600&fit=crop',
-    images: [
-      'https://images.unsplash.com/photo-1556228841-a3c527ebefe5?w=800&h=800&fit=crop'
-    ],
-    category: 'kit',
-    concern: ['chute', 'pousse-lente', 'casse'],
-    hairType: ['4a-4c', '3a-3c'],
-    rating: 5.0,
-    reviews: 89,
-    badge: 'bestseller',
-    ingredients: ['Ricin', 'Moringa', 'Baobab', 'Ylang-Ylang', 'Coco', 'Karité'],
-    benefits: ['Programme complet', 'Économie de 20%', 'Guide d\'utilisation inclus', 'Résultats garantis'],
-    howToUse: 'Suivre le protocole de 30 jours inclus dans le coffret. Routine hebdomadaire complète expliquée étape par étape.',
-    volume: 'Sérum 50ml + Shampooing 250ml + Huile 100ml + Masque 200ml',
-    inStock: true
-  },
-  {
-    id: '7',
-    name: 'Beurre Capillaire Nourrissant Mangue',
-    slug: 'beurre-capillaire-nourrissant-mangue',
-    tagline: 'Hydratation gourmande longue durée',
-    description: 'Beurre fondant au parfum de mangue fraîche qui scelle l\'hydratation et définit les boucles. Texture légère, non grasse.',
-    price: 20000,
-    priceEur: 5,
-    image: 'https://images.unsplash.com/photo-1599305090598-fe179d501227?w=500&h=600&fit=crop',
-    images: [
-      'https://images.unsplash.com/photo-1599305090598-fe179d501227?w=800&h=800&fit=crop'
+      '/images/bonnet.jpeg',
+      '/images/bonnet_multiple.png',
+      '/images/bonnet_multiple2.jpeg'
     ],
     category: 'soin',
-    concern: ['secheresse'],
-    hairType: ['4a-4c', '3a-3c', 'ondulee'],
+    concern: ['secheresse', 'casse', 'frisottis'],
+    hairType: ['4a-4c', '3a-3c', 'ondulee', 'defrises'],
+    rating: 4.8,
+    reviews: 156,
+    badge: 'bestseller',
+    ingredients: ['Satin 100% polyester', 'Doublure en satin', 'Élastique ajustable'],
+    benefits: ['Préserve l\'hydratation', 'Réduit les frisottis', 'Protège pendant le sommeil', 'Texture douce en satin'],
+    howToUse: 'Avant de dormir: Attachez vos cheveux en chignon haut, tresses ou nattes souples. Enfilez le bonnet en couvrant entièrement vos cheveux jusqu\'à la racine. Ajustez l\'élastique pour un maintien confortable sans serrer. Le matin, retirez délicatement et libérez vos cheveux. Astuce: Appliquez votre soin capillaire habituel avant de mettre le bonnet pour maximiser la pénétration des actifs.',
+    volume: 'Unique, ajustable',
+    inStock: true
+  },
+  {
+    id: '9',
+    name: 'Brosse Démêlante Multi-Picots - Coiffage Doux et Sans Douleur',
+    slug: 'brosse-demêlante-multi-picots',
+    tagline: 'Démêlage doux et sans casse',
+    description: 'Démêlez vos cheveux en douceur et sans casse avec notre brosse innovante à picots flexibles. Ses centaines de picots souples de différentes hauteurs glissent facilement à travers les nœuds les plus tenaces sans tirer ni abîmer vos cheveux. Idéale pour tous types de cheveux : fins, épais, bouclés, lisses ou crépus. Son design ergonomique avec poignée confortable assure une prise en main parfaite. La brosse stimule également le cuir chevelu, favorisant la circulation sanguine et une pousse saine.',
+    price: 20000,
+    priceEur: 4.7,
+    image: '/images/brosse.png',
+    images: [
+      '/images/brosse.png',
+      '/images/brosse_femme.jpeg',
+      '/images/brosse_multiple.jpeg'
+    ],
+    category: 'soin',
+    concern: ['casse'],
+    hairType: ['4a-4c', '3a-3c', 'ondulee', 'defrises'],
+    rating: 4.9,
+    reviews: 203,
+    badge: 'bestseller',
+    ingredients: ['Picots plastique souple', 'Corps ABS résistant', 'Poignée ergonomique anti-dérapante'],
+    benefits: ['Démêlage sans casse', 'Picots flexibles et souples', 'Stimule le cuir chevelu', 'Utilisable cheveux mouillés ou secs'],
+    howToUse: 'Sur cheveux mouillés: Commencez par les pointes et remontez progressivement vers les racines. Sur cheveux secs: Brossez de la racine aux pointes en sections. Massage du cuir chevelu: Effectuez des mouvements circulaires doux. Nettoyage: Retirez les cheveux accumulés après chaque utilisation, lavez à l\'eau tiède 1 fois/semaine. Conseil: Pour les cheveux très emmêlés, appliquez d\'abord un spray démêlant ou de l\'huile de coco.',
+    volume: 'Longueur 23 cm x Largeur 7 cm',
+    inStock: true
+  },
+  {
+    id: '10',
+    name: 'Bandeau Élastique Large - Confort et Style au Quotidien',
+    slug: 'bandeau-elastique-large-soamibango',
+    tagline: 'Maintenez vos cheveux parfaitement en place',
+    description: 'Bandeau élastique ultra-confortable disponible dans 24 couleurs vibrantes. Tissu doux et extensible qui épouse délicatement la forme de votre tête sans serrer. Parfait pour le sport, les soins capillaires, le maquillage et le quotidien. Protège vos cheveux des frottements et garde votre coiffure intacte toute la journée.',
+    price: 5000,
+    priceEur: 1.2,
+    image: '/images/bandeau.jpeg',
+    images: [
+      '/images/bandeau.jpeg',
+      '/images/bandeau_multiple.jpeg',
+      '/images/bandeau_couleurs.jpeg'
+    ],
+    category: 'Accessoire',
+    concern: ['casse', 'protection'],
+    hairType: ['4a-4c', '3a-3c', 'ondulee', 'defrises', 'lisses'],
     rating: 4.7,
-    reviews: 167,
+    reviews: 89,
     badge: 'new',
-    ingredients: ['Beurre de Mangue', 'Beurre de Karité', 'Huile d\'Avocat', 'Vitamine E'],
-    benefits: ['Hydratation 72h', 'Définit les boucles', 'Parfum fruité', 'Texture légère'],
-    howToUse: 'Prélever une petite quantité, chauffer entre les mains. Appliquer sur cheveux humides ou secs. Scruncher pour définir les boucles.',
-    volume: '150ml',
+    ingredients: ['90% Coton', '10% Élasthanne (Spandex)'],
+    benefits: ['Maintient les cheveux en place', 'Protège contre les frottements', 'Jersey doux et extensible', 'Absorbe la transpiration', '24 couleurs disponibles'],
+    howToUse: 'Coiffure quotidienne: Placez le bandeau sur cheveux secs ou mouillés, à la racine ou en serre-tête. Soins capillaires: Utilisez pour maintenir vos cheveux pendant l\'application de masques ou d\'huiles. Sport & activités: Enfilez avant votre séance pour absorber la transpiration. Maquillage: Repoussez les cheveux du visage pour une application précise. Astuce styling: Superposez 2 bandeaux de couleurs différentes pour un look original !',
+    volume: 'Taille unique extensible (50-60 cm), Largeur 5-6 cm',
     inStock: true
   }
 ];
@@ -359,31 +341,32 @@ export const blogPosts: BlogPost[] = [
 export const teamMembers: TeamMember[] = [
   {
     id: '1',
-    name: 'Haja Randria',
+    name: 'Soa Mariannick Vanessa',
     role: 'Fondatrice & Formulatrice',
-    image: 'https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?w=400&h=400&fit=crop&crop=face',
-    bio: 'Passionnée par la beauté naturelle et les trésors botaniques de Madagascar, Haja a fondé Soamibango pour partager les secrets ancestraux de la repousse capillaire.'
+    image: '/images/Fondatrice .png',
+    bio: 'Passionnée par la beauté naturelle et les trésors botaniques de Madagascar, Soa Mariannick Vanessa a fondé Soamibango pour redonner aux femmes et aux enfants la confiance en leur beauté naturelle. Après avoir observé les difficultés capillaires de sa propre fille et de nombreuses femmes malgaches, elle a décidé de puiser dans la sagesse ancestrale de son île pour créer des solutions authentiques et efficaces. Formée en cosmétologie naturelle, elle développe personnellement chaque formule en combinant les secrets traditionnels malgaches avec les exigences de qualité moderne. Son engagement : 100% naturel, 100% fabriqué à Madagascar, 100% efficace.'
   },
   {
     id: '2',
-    name: 'Nivo Rakoto',
-    role: 'Experte en Pharmacopée Malgache',
-    image: 'https://images.unsplash.com/photo-1594824476967-48c8b964273f?w=400&h=400&fit=crop&crop=face',
-    bio: 'Diplômée en phytothérapie, Nivo sélectionne les meilleurs ingrédients locaux et veille à la qualité de chaque formulation.'
+    name: 'Anjara Ivano',
+    role: 'Co-fondateur & CEO',
+    image: '/images/co-fondateur.png',
+    bio: 'Aux côtés de Soa Mariannick Vanessa, Anjara Ivano incarne la force complémentaire de Soamibango. Tandis que Soa crée les formules magiques, Anjara bâtit l\'infrastructure qui permet à ces trésors d\'atteindre chaque foyer malgache et au-delà. Passionné par l\'entrepreneuriat social, il a immédiatement cru au potentiel de Soamibango. Son expertise en management, marketing digital et développement commercial a permis de transformer une passion familiale en entreprise florissante. Anjara pilote aujourd\'hui la stratégie globale de la marque : optimisation de la production, expansion des canaux de distribution, digitalisation de l\'expérience client et développement de partenariats stratégiques.'
   },
+ 
   {
     id: '3',
-    name: 'Miora Andriana',
-    role: 'Responsable Qualité',
-    image: 'https://images.unsplash.com/photo-1580489944761-15a19d654956?w=400&h=400&fit=crop&crop=face',
-    bio: 'Avec 10 ans d\'expérience en cosmétique, Miora garantit que chaque produit répond aux normes les plus strictes.'
+    name: 'Florencio Randrianjafitahina',
+    role: 'Consultant Web Development | IA & Automation',
+    image: '/images/Consultant_Digital.png',
+    bio: 'Expert en transformation digitale et automatisation intelligente, Florencio accompagne Soamibango dans sa révolution numérique. Spécialisé en création web, intégration IA et optimisation marketing digital, il façonne l\'écosystème technologique qui propulse la marque vers de nouveaux sommets. De la conception du site vitrine à l\'automatisation des processus métier, en passant par l\'analyse de données et les stratégies d\'acquisition client, Florencio traduit la vision de Soamibango en solutions digitales concrètes et performantes. Son approche : allier innovation technologique et authenticité de marque, pour créer une expérience digitale qui reflète fidèlement les valeurs de Soamibango tout en maximisant l\'impact commercial.'
   },
   {
-    id: '4',
-    name: 'Fara Razafy',
-    role: 'Consultante Experte Capillaire',
-    image: 'https://images.unsplash.com/photo-1531746020798-e6953c6e8e04?w=400&h=400&fit=crop&crop=face',
-    bio: 'Coiffeuse spécialisée dans les cheveux texturés, Fara conseille nos clientes et développe nos protocoles de soins.'
+    id: '7',
+    name: 'SOA Julia Alice',
+    role: 'Responsable Qualité',
+    image: '/images/responsable_qulite.png',
+    bio: 'Gardienne de l\'excellence et de l\'authenticité Soamibango, Julia Alice veille à ce que chaque produit respecte les standards les plus élevés de qualité et de sécurité. Experte en contrôle qualité cosmétique et formulation naturelle, elle garantit que chaque pot, chaque flacon, chaque accessoire qui porte le nom Soamibango est irréprochable. De la sélection rigoureuse des matières premières malgaches à l\'inspection finale avant commercialisation, Julia supervise l\'ensemble de la chaîne qualité. Elle établit les protocoles de fabrication, effectue les tests de stabilité, vérifie la conformité des formules et s\'assure que chaque produit tient ses promesses. Son engagement : aucun compromis sur la qualité. Grâce à sa vigilance, Soamibango maintient un taux de satisfaction client de 98% et une réputation d\'excellence inégalée.'
   }
 ];
 
@@ -466,15 +449,15 @@ export const faqData = [
     questions: [
       {
         question: 'Livrez-vous partout à Madagascar ?',
-        answer: 'Oui ! Nous livrons dans toute l\'île. Antananarivo sous 24-48h, autres grandes villes sous 3-5 jours, zones rurales sous 5-7 jours.'
+        answer: 'Oui ! Nous livrons dans toute l\'île, du nord au sud.'
       },
       {
         question: 'Livrez-vous à l\'international ?',
-        answer: 'Oui, nous expédions en France, Réunion, Mayotte, Maurice et dans plusieurs pays d\'Afrique. Les délais varient de 7 à 15 jours selon la destination.'
+        answer: 'Oui, nous expédions en France, Réunion, Mayotte, Maurice et dans plusieurs pays d\'Afrique.'
       },
       {
         question: 'La livraison est-elle gratuite ?',
-        answer: 'La livraison est gratuite à Antananarivo pour toute commande supérieure à 50 000 Ar. Pour les autres zones, les frais sont calculés selon le poids et la destination.'
+        answer: 'Non, la livraison est payante. Les frais sont calculés selon le poids et la destination.'
       }
     ]
   },
