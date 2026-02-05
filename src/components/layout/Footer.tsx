@@ -121,8 +121,8 @@ export default function Footer() {
               </li>
               <li className="flex items-center gap-3">
                 <Mail className="w-5 h-5 text-primary shrink-0" />
-                <a href="mailto:contact@soamibango.mg" className="text-white/70 hover:text-primary transition-colors text-sm">
-                  contact@soamibango.mg
+                <a href="mailto:contact@soamibango.com" className="text-white/70 hover:text-primary transition-colors text-sm">
+                  contact@soamibango.com
                 </a>
               </li>
             </ul>

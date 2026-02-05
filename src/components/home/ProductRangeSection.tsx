@@ -78,7 +78,7 @@ export default function ProductRangeSection() {
 
               {/* Bouton */}
               <Link
-                to={`/produit/${currentProduct.slug}`}
+                to={`/produits/${currentProduct.slug}`}
                 className="inline-block bg-primary text-primary-foreground px-8 py-3 rounded-full font-semibold hover:opacity-90 transition"
               >
                 Voir le produit

@@ -1,3 +1,4 @@
+"use client"
 import { useState, useEffect } from 'react';
 import { motion } from 'framer-motion';
 import { useForm } from 'react-hook-form';
@@ -83,21 +84,37 @@ export default function ContactPage() {
 
   const onSubmit = async (data: ContactFormData) => {
     setIsSubmitting(true);
-    // Simulate API call
-    await new Promise((resolve) => setTimeout(resolve, 1500));
+    try {
+      const apiUrl = import.meta.env.VITE_API_URL || 'http://localhost:3001';
+      const res = await fetch(`${apiUrl}/api/contact`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          name: data.name,
+          email: data.email,
+          message: data.message,
+        }),
+      });
+      if (res.ok) {
+        toast.success('Message envoyé !', {
+          description: 'Nous vous répondrons dans les plus brefs délais.',
+        });
+        reset({
+          name: '',
+          email: '',
+          phone: '',
+          subject: '',
+          concern: '',
+          message: '',
+          newsletter: false,
+        });
+      } else {
+        toast.error('Erreur lors de l\'envoi du message.');
+      }
+    } catch (error) {
+      toast.error('Erreur serveur, veuillez réessayer.');
+    }
     setIsSubmitting(false);
-    toast.success('Message envoyé !', {
-      description: 'Nous vous répondrons dans les plus brefs délais.',
-    });
-    reset({
-      name: '',
-      email: '',
-      phone: '',
-      subject: '',
-      concern: '',
-      message: '',
-      newsletter: false,
-    });
   };
 
   return (
@@ -155,8 +172,8 @@ export default function ContactPage() {
                     </div>
                     <div>
                       <h4 className="font-semibold mb-1">Email</h4>
-                      <a href="mailto:contact@soamibango.mg" className="text-primary hover:underline text-sm">
-                        contact@soamibango.mg
+                      <a href="mailto:contact@soamibango.com" className="text-primary hover:underline text-sm">
+                        contact@soamibango.com
                       </a>
                     </div>
                   </div>
@@ -251,7 +268,7 @@ export default function ContactPage() {
                         type="email"
                         {...register('email')}
                         className={errors.email ? 'border-destructive' : ''}
-                        placeholder="votre@email.com"
+                        placeholder="contact@soamibango.com"
                       />
                       {errors.email && (
                         <p className="text-destructive text-sm mt-1">{errors.email.message}</p>

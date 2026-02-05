@@ -50,7 +50,7 @@ export default function ProductDetailPage() {
   return (
     <Layout>
       {/* Breadcrumb */}
-      <div className="bg-muted/50 py-4">
+      <div className="bg-muted/50 py-2">
         <div className="container mx-auto px-4">
           <div className="flex items-center gap-2 text-sm">
             <Link to="/" className="text-muted-foreground hover:text-foreground">
@@ -67,23 +67,23 @@ export default function ProductDetailPage() {
       </div>
 
       {/* Product Section */}
-      <section className="py-8 md:py-12">
+      <section className="py-4 md:py-6">
         <div className="container mx-auto px-4">
           <Link
             to="/produits"
-            className="inline-flex items-center gap-2 text-muted-foreground hover:text-foreground mb-6"
+            className="inline-flex items-center gap-1 text-muted-foreground hover:text-foreground mb-2"
           >
             <ChevronLeft className="w-4 h-4" />
             Retour aux produits
           </Link>
 
-          <div className="grid lg:grid-cols-2 gap-8 lg:gap-12">
+          <div className="grid lg:grid-cols-2 gap-4 lg:gap-6">
             {/* Images */}
             <motion.div
               initial={{ opacity: 0, x: -30 }}
               animate={{ opacity: 1, x: 0 }}
             >
-              <div className="aspect-square rounded-3xl overflow-hidden bg-muted mb-4">
+              <div className="aspect-square rounded-3xl overflow-hidden bg-muted mb-2">
                 <img
                   src={product.images[selectedImage] || product.image}
                   alt={product.name}
@@ -91,11 +91,12 @@ export default function ProductDetailPage() {
                 />
               </div>
               {product.images.length > 1 && (
-                <div className="flex gap-3">
+                <div className="flex gap-2">
                   {product.images.map((img, i) => (
                     <button
                       key={i}
                       onClick={() => setSelectedImage(i)}
+                      title={`Voir l'image ${i + 1}`}
                       className={`w-20 h-20 rounded-xl overflow-hidden border-2 transition-colors ${
                         selectedImage === i ? 'border-primary' : 'border-transparent'
                       }`}
@@ -127,14 +128,14 @@ export default function ProductDetailPage() {
                 </div>
               )}
 
-              <h1 className="font-heading text-2xl md:text-3xl lg:text-4xl font-bold mb-2">
+              <h1 className="font-heading text-2xl md:text-3xl lg:text-4xl font-bold mb-1">
                 {product.name}
               </h1>
               
-              <p className="text-primary font-medium text-lg mb-4">{product.tagline}</p>
+              <p className="text-primary font-medium text-lg mb-2">{product.tagline}</p>
 
               {/* Rating */}
-              <div className="flex items-center gap-2 mb-6">
+              <div className="flex items-center gap-1 mb-2">
                 <div className="flex">
                   {[...Array(5)].map((_, i) => (
                     <Star
@@ -152,7 +153,7 @@ export default function ProductDetailPage() {
               </div>
 
               {/* Price */}
-              <div className="flex items-baseline gap-3 mb-6">
+              <div className="flex items-baseline gap-2 mb-2">
                 <span className="text-3xl font-bold text-primary">
                   {formatPrice(product.price)}
                 </span>
@@ -160,16 +161,16 @@ export default function ProductDetailPage() {
               </div>
 
               {/* Description */}
-              <p className="text-muted-foreground mb-6">{product.description}</p>
+              <p className="text-muted-foreground mb-2">{product.description}</p>
 
               {/* Volume */}
-              <div className="bg-muted/50 rounded-xl p-4 mb-6">
+              <div className="bg-muted/50 rounded-xl p-2 mb-2">
                 <span className="text-sm text-muted-foreground">Volume : </span>
                 <span className="font-medium">{product.volume}</span>
               </div>
 
               {/* Add to Cart */}
-              <div className="flex items-center gap-4 mb-8">
+              <div className="flex items-center gap-2 mb-4">
                 <div className="flex items-center border border-border rounded-lg">
                   <Button
                     variant="ghost"
@@ -198,7 +199,7 @@ export default function ProductDetailPage() {
               </div>
 
               {/* Benefits */}
-              <div className="space-y-3 mb-8">
+              <div className="space-y-2 mb-4">
                 <h3 className="font-heading font-semibold">Bienfaits</h3>
                 {product.benefits.map((benefit, i) => (
                   <div key={i} className="flex items-start gap-2">
@@ -209,7 +210,7 @@ export default function ProductDetailPage() {
               </div>
 
               {/* Ingredients */}
-              <div className="mb-8">
+              <div className="mb-4">
                 <h3 className="font-heading font-semibold mb-3">Ingrédients clés</h3>
                 <div className="flex flex-wrap gap-2">
                   {product.ingredients.map((ingredient, i) => (
@@ -224,7 +225,7 @@ export default function ProductDetailPage() {
               </div>
 
               {/* How to Use */}
-              <div className="bg-section-cream rounded-2xl p-6">
+              <div className="bg-section-cream rounded-2xl p-3">
                 <h3 className="font-heading font-semibold mb-3">Mode d'emploi</h3>
                 <p className="text-muted-foreground text-sm">{product.howToUse}</p>
               </div>

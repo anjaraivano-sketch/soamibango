@@ -1,7 +1,7 @@
 import { motion } from 'framer-motion';
 import Layout from '@/components/layout/Layout';
 import SectionHeading from '@/components/ui/SectionHeading';
-import { teamMembers, ingredients } from '@/lib/data';
+import { teamMembers} from '@/lib/data';
 import { Heart, Target, Leaf, Users, Award, CheckCircle } from 'lucide-react';
 
 const values = [

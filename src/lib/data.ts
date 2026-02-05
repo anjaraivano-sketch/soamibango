@@ -48,6 +48,9 @@ export interface TeamMember {
   role: string;
   image: string;
   bio: string;
+  fullBio?: string;
+  expertise?: string[];
+  quote?: string;
 }
 
 export interface Ingredient {
@@ -344,14 +347,17 @@ export const teamMembers: TeamMember[] = [
     name: 'Soa Mariannick Vanessa',
     role: 'Fondatrice & Formulatrice',
     image: '/images/Fondatrice .png',
-    bio: 'Passionnée par la beauté naturelle et les trésors botaniques de Madagascar, Soa Mariannick Vanessa a fondé Soamibango pour redonner aux femmes et aux enfants la confiance en leur beauté naturelle. Après avoir observé les difficultés capillaires de sa propre fille et de nombreuses femmes malgaches, elle a décidé de puiser dans la sagesse ancestrale de son île pour créer des solutions authentiques et efficaces. Formée en cosmétologie naturelle, elle développe personnellement chaque formule en combinant les secrets traditionnels malgaches avec les exigences de qualité moderne. Son engagement : 100% naturel, 100% fabriqué à Madagascar, 100% efficace.'
+    bio: 'Passionnée par la beauté naturelle et les trésors botaniques de Madagascar, Soa Mariannick Vanessa a fondé Soamibango pour redonner aux femmes et aux enfants la confiance en leur beauté naturelle. Après avoir observé les difficultés capillaires de sa propre fille et de nombreuses femmes malgaches, elle a décidé de puiser dans la sagesse ancestrale de son île pour créer des solutions authentiques et efficaces. Formée en cosmétologie naturelle, elle développe personnellement chaque formule en combinant les secrets traditionnels malgaches avec les exigences de qualité moderne. Son engagement : 100% naturel, 100% fabriqué à Madagascar, 100% efficace.',
+    expertise: ['Cosmétologie naturelle', 'Formulation capillaire', 'Phytothérapie malgache', 'Beauté naturelle'],
+    quote: '100% naturel, 100% fabriqué à Madagascar, 100% efficace.'
   },
   {
     id: '2',
     name: 'Anjara Ivano',
     role: 'Co-fondateur & CEO',
     image: '/images/co-fondateur.png',
-    bio: 'Aux côtés de Soa Mariannick Vanessa, Anjara Ivano incarne la force complémentaire de Soamibango. Tandis que Soa crée les formules magiques, Anjara bâtit l\'infrastructure qui permet à ces trésors d\'atteindre chaque foyer malgache et au-delà. Passionné par l\'entrepreneuriat social, il a immédiatement cru au potentiel de Soamibango. Son expertise en management, marketing digital et développement commercial a permis de transformer une passion familiale en entreprise florissante. Anjara pilote aujourd\'hui la stratégie globale de la marque : optimisation de la production, expansion des canaux de distribution, digitalisation de l\'expérience client et développement de partenariats stratégiques.'
+    bio: 'Aux côtés de Soa Mariannick Vanessa, Anjara Ivano incarne la force complémentaire de Soamibango. Tandis que Soa crée les formules magiques, Anjara bâtit l\'infrastructure qui permet à ces trésors d\'atteindre chaque foyer malgache et au-delà. Passionné par l\'entrepreneuriat social, il a immédiatement cru au potentiel de Soamibango. Son expertise en management, marketing digital et développement commercial a permis de transformer une passion familiale en entreprise florissante. Anjara pilote aujourd\'hui la stratégie globale de la marque : optimisation de la production, expansion des canaux de distribution, digitalisation de l\'expérience client et développement de partenariats stratégiques.',
+    expertise: ['Management', 'Marketing digital', 'Développement commercial', 'Entrepreneuriat social', 'Stratégie de marque']
   },
  
   {
@@ -359,14 +365,17 @@ export const teamMembers: TeamMember[] = [
     name: 'Florencio Randrianjafitahina',
     role: 'Consultant Web Development | IA & Automation',
     image: '/images/Consultant_Digital.png',
-    bio: 'Expert en transformation digitale et automatisation intelligente, Florencio accompagne Soamibango dans sa révolution numérique. Spécialisé en création web, intégration IA et optimisation marketing digital, il façonne l\'écosystème technologique qui propulse la marque vers de nouveaux sommets. De la conception du site vitrine à l\'automatisation des processus métier, en passant par l\'analyse de données et les stratégies d\'acquisition client, Florencio traduit la vision de Soamibango en solutions digitales concrètes et performantes. Son approche : allier innovation technologique et authenticité de marque, pour créer une expérience digitale qui reflète fidèlement les valeurs de Soamibango tout en maximisant l\'impact commercial.'
+    bio: 'Expert en transformation digitale et automatisation intelligente, Florencio accompagne Soamibango dans sa révolution numérique. Spécialisé en création web, intégration IA et optimisation marketing digital, il façonne l\'écosystème technologique qui propulse la marque vers de nouveaux sommets. De la conception du site vitrine à l\'automatisation des processus métier, en passant par l\'analyse de données et les stratégies d\'acquisition client, Florencio traduit la vision de Soamibango en solutions digitales concrètes et performantes. Son approche : allier innovation technologique et authenticité de marque, pour créer une expérience digitale qui reflète fidèlement les valeurs de Soamibango tout en maximisant l\'impact commercial.',
+    expertise: ['Développement web', 'Intégration IA', 'Automatisation intelligente', 'Marketing digital', 'Analytics & data-driven decisions', 'UX/UI optimization']
   },
   {
     id: '7',
     name: 'SOA Julia Alice',
     role: 'Responsable Qualité',
     image: '/images/responsable_qulite.png',
-    bio: 'Gardienne de l\'excellence et de l\'authenticité Soamibango, Julia Alice veille à ce que chaque produit respecte les standards les plus élevés de qualité et de sécurité. Experte en contrôle qualité cosmétique et formulation naturelle, elle garantit que chaque pot, chaque flacon, chaque accessoire qui porte le nom Soamibango est irréprochable. De la sélection rigoureuse des matières premières malgaches à l\'inspection finale avant commercialisation, Julia supervise l\'ensemble de la chaîne qualité. Elle établit les protocoles de fabrication, effectue les tests de stabilité, vérifie la conformité des formules et s\'assure que chaque produit tient ses promesses. Son engagement : aucun compromis sur la qualité. Grâce à sa vigilance, Soamibango maintient un taux de satisfaction client de 98% et une réputation d\'excellence inégalée.'
+    bio: 'Gardienne de l\'excellence et de l\'authenticité Soamibango, Julia Alice veille à ce que chaque produit respecte les standards les plus élevés de qualité et de sécurité. Experte en contrôle qualité cosmétique et formulation naturelle, elle garantit que chaque pot, chaque flacon, chaque accessoire qui porte le nom Soamibango est irréprochable. De la sélection rigoureuse des matières premières malgaches à l\'inspection finale avant commercialisation, Julia supervise l\'ensemble de la chaîne qualité. Elle établit les protocoles de fabrication, effectue les tests de stabilité, vérifie la conformité des formules et s\'assure que chaque produit tient ses promesses. Son engagement : aucun compromis sur la qualité. Grâce à sa vigilance, Soamibango maintient un taux de satisfaction client de 98% et une réputation d\'excellence inégalée.',
+    expertise: ['Contrôle qualité cosmétique', 'Formulation naturelle', 'Tests de stabilité', 'Conformité réglementaire', 'Sélection des matières premières'],
+    quote: 'La qualité n\'est pas un accident, c\'est le résultat d\'un effort constant et d\'une attention méticuleuse à chaque détail.'
   }
 ];
 
